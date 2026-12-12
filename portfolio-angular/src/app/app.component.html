@@ -96,7 +96,7 @@
   <div class="section-heading"><div><div class="section-kicker">04 / THE TOOLKIT</div><h2>Tools I use to<br><span class="muted-heading">get things done.</span></h2></div><p>A practical stack shaped by enterprise delivery and ongoing hands-on learning.</p></div>
   <div class="skill-grid">@for (skill of skills; track skill) {
     <article class="skill-card"><h3>{{ skill.group }}</h3><div class="skill-items">@for (item of skill.items; track item) {
-    <span>{{ item }}</span>
+    <span>@if (icons[item]; as path) {<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="path" /></svg>}{{ item }}</span>
   }</div></article>
 }</div>
 <div class="ai-note"><div class="ai-mark">✳</div><div><div class="section-kicker">ENGINEERING PRACTICE</div><h3>AI-assisted development, with engineering judgment.</h3><p>Using GitHub Copilot and agent-assisted workflows for implementation, code review and unit-test generation — while keeping design decisions, validation and code quality grounded in engineering fundamentals.</p></div></div>

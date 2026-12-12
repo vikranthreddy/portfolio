@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { techIcons } from './tech-icons';
 
 
 @Component({
@@ -9,6 +10,7 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   menuOpen = false;
+  readonly icons = techIcons;
 
   readonly skills = [
     { group: 'Backend', items: ['Java 17 / 21', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'Microservices', 'REST APIs'] },
