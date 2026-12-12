@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Logs and local environment files
+*.log
+.env
+.env.*
+
+# Local settings and OS files
+.claude/settings.local.json
+.DS_Store
+.idea/
+.vscode/
+
+# Private planning notes, kept out because this repo may become public
+developer-portfolio-roadmap.md
