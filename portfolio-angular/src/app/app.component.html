@@ -75,7 +75,7 @@
             <li><a [href]="ticketforge.repo + '/blob/main/docs/adr/' + adr.file" target="_blank" rel="noopener noreferrer"><span class="adr-id">ADR-{{ adr.id }}</span> {{ adr.title }}</a></li>
           }
         </ul>
-        <p class="repo-progress">Built so far: the auth server and API gateway. The event catalog is next. <a href="#map">See the system map</a></p>
+        <p class="repo-progress">Built so far: the auth server, API gateway and event catalog. The purchase flow is next, starting with orders, seat holds and payments. <a href="#map">See the system map</a></p>
       </div>
       <ul class="tags" aria-label="Technologies in use">
         @for (tag of ticketforge.tags; track tag) {

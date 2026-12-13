@@ -71,9 +71,10 @@ export class AppComponent {
       { id: '0002', title: 'Kafka for events, RabbitMQ for task queues', file: '0002-kafka-and-rabbitmq-roles.md' },
       { id: '0003', title: 'Orchestrated saga for purchases', file: '0003-orchestrated-saga.md' },
       { id: '0005', title: 'Outbox pattern for reliable publishing', file: '0005-outbox-pattern.md' },
-      { id: '0008', title: 'One gateway for edge security', file: '0008-api-gateway.md' }
+      { id: '0008', title: 'One gateway for edge security', file: '0008-api-gateway.md' },
+      { id: '0009', title: 'Event lifecycle and ownership checks', file: '0009-event-catalog.md' }
     ],
-    tags: ['Java 21', 'Spring Boot 4', 'Spring Cloud Gateway', 'PostgreSQL', 'Redis']
+    tags: ['Java 21', 'Spring Boot 4', 'Spring Cloud Gateway', 'PostgreSQL', 'Flyway', 'Testcontainers']
   };
 
   closeMenu(): void { this.menuOpen = false; }

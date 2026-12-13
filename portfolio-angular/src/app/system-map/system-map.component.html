@@ -41,7 +41,7 @@
       <dt>connects to</dt>
       <dd>{{ service.connects.join(', ') }}</dd>
       @if (service.publishes) {
-        <dt>publishes</dt>
+        <dt>{{ service.publishesLater ? 'will publish' : 'publishes' }}</dt>
         <dd>{{ service.publishes.join(', ') }}</dd>
       }
       @if (service.consumes) {

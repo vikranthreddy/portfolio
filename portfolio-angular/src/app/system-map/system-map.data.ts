@@ -10,6 +10,8 @@ export interface Service {
   source: { label: string; path: string };
   connects: string[];
   publishes?: string[];
+  // Set when the service is built but doesn't send its messages yet.
+  publishesLater?: boolean;
   consumes?: string[];
 }
 
@@ -21,7 +23,8 @@ const ADR = {
   saga: { label: 'ADR-0003', path: 'docs/adr/0003-orchestrated-saga.md' },
   async: { label: 'ADR-0004', path: 'docs/adr/0004-async-first-communication.md' },
   auth: { label: 'ADR-0007', path: 'docs/adr/0007-auth-server.md' },
-  gateway: { label: 'ADR-0008', path: 'docs/adr/0008-api-gateway.md' }
+  gateway: { label: 'ADR-0008', path: 'docs/adr/0008-api-gateway.md' },
+  catalog: { label: 'ADR-0009', path: 'docs/adr/0009-event-catalog.md' }
 };
 
 export const LAYERS: { label: string; services: Service[] }[] = [
@@ -46,11 +49,12 @@ export const LAYERS: { label: string; services: Service[] }[] = [
     label: 'behind the gateway · http',
     services: [
       {
-        id: 'event-catalog', status: 'next', source: ADR.async,
-        role: 'Owns events, venues, sections and price tiers.',
-        why: 'Order and Inventory keep their own copy of the catalog data they need, built from its events, so they never have to query it.',
+        id: 'event-catalog', status: 'done', source: ADR.catalog,
+        role: 'Manages venues and events. Organizers publish their own events, and anyone can browse them.',
+        why: 'Events move from draft to published to cancelled, and only drafts can be edited. Someone else’s draft answers 404, so nobody learns it exists. Seating sections and prices come later, with Inventory.',
         connects: ['api-gateway', 'order', 'inventory'],
-        publishes: ['EventPublished', 'PriceChanged']
+        publishes: ['EventPublished', 'PriceChanged'],
+        publishesLater: true
       },
       {
         id: 'queue', status: 'planned', source: ARCHITECTURE,
@@ -59,7 +63,7 @@ export const LAYERS: { label: string; services: Service[] }[] = [
         connects: ['api-gateway']
       },
       {
-        id: 'order', status: 'planned', source: ADR.saga,
+        id: 'order', status: 'next', source: ADR.saga,
         role: 'Orchestrates each purchase as a saga, from pending to confirmed.',
         why: 'One service holds the state of every purchase, so it can release the seat when a payment fails, and the flow stays easy to trace.',
         connects: ['api-gateway', 'event-catalog', 'inventory', 'payment', 'ticket', 'notification'],
@@ -72,7 +76,7 @@ export const LAYERS: { label: string; services: Service[] }[] = [
     label: 'kafka · events and saga commands',
     services: [
       {
-        id: 'inventory', status: 'planned', source: ARCHITECTURE,
+        id: 'inventory', status: 'next', source: ARCHITECTURE,
         role: 'Holds seats for a limited time and releases them if the purchase fails.',
         why: 'Holds live in Redis with an expiry. A database constraint is the final guard against selling the same seat twice.',
         connects: ['event-catalog', 'order'],
@@ -80,7 +84,7 @@ export const LAYERS: { label: string; services: Service[] }[] = [
         consumes: ['EventPublished', 'ReserveSeat', 'ReleaseSeat']
       },
       {
-        id: 'payment', status: 'planned', source: ADR.async,
+        id: 'payment', status: 'next', source: ADR.async,
         role: 'Takes payments and issues refunds through a payment provider.',
         why: 'The provider is an outside call that can be slow or fail. It stays inside this service, behind timeouts, retries and a circuit breaker.',
         connects: ['order'],
