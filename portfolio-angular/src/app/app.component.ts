@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
+import { SystemMapComponent } from './system-map/system-map.component';
+import { REPO_URL } from './system-map/system-map.data';
 import { techIcons } from './tech-icons';
 
 @Component({
   selector: 'app-root',
+  imports: [SystemMapComponent],
   templateUrl: './app.component.html'
 })
 export class AppComponent {
@@ -61,20 +64,9 @@ export class AppComponent {
     }
   ];
 
-  // Keep in step with the progress list in the TicketForge README.
+  // Service status lives in system-map.data.ts. Update the progress line in the template too.
   readonly ticketforge = {
-    repo: 'https://github.com/vikranthreddy/ticketforge',
-    services: [
-      { status: 'done', name: 'auth-server', detail: 'OAuth2 / OIDC, roles, PKCE client' },
-      { status: 'done', name: 'api-gateway', detail: 'Routing, JWT validation, correlation IDs' },
-      { status: 'next', name: 'event-catalog', detail: 'Events, venues and pricing' },
-      { status: 'planned', name: 'inventory', detail: 'Seats and time-limited holds' },
-      { status: 'planned', name: 'queue', detail: 'Waiting room for flash sales' },
-      { status: 'planned', name: 'order', detail: 'Order lifecycle and purchase saga' },
-      { status: 'planned', name: 'payment', detail: 'Payment provider and refunds' },
-      { status: 'planned', name: 'ticket', detail: 'Ticket and QR code generation' },
-      { status: 'planned', name: 'notification', detail: 'Email and other messages' }
-    ],
+    repo: REPO_URL,
     decisions: [
       { id: '0002', title: 'Kafka for events, RabbitMQ for task queues', file: '0002-kafka-and-rabbitmq-roles.md' },
       { id: '0003', title: 'Orchestrated saga for purchases', file: '0003-orchestrated-saga.md' },

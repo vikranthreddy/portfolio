@@ -1,0 +1,54 @@
+<div class="map-head">
+  <h2>ticketforge <span>/ system map</span></h2>
+  <p>My flash-sale ticketing project. Select a service to see how it fits and why.</p>
+</div>
+
+<div class="map-body">
+  <div class="layers">
+    @for (layer of layers; track layer.label) {
+      <div class="layer">
+        <p class="layer-label">{{ layer.label }}</p>
+        <div class="nodes">
+          @for (service of layer.services; track service.id) {
+            <button
+              type="button"
+              class="node node-{{ service.status }}"
+              [class.linked]="selected().connects.includes(service.id)"
+              [attr.aria-pressed]="selected().id === service.id"
+              (click)="selected.set(service)">{{ service.id }}<span class="visually-hidden">, {{ service.status }}</span></button>
+          }
+        </div>
+      </div>
+    }
+    <ul class="legend" aria-label="Legend">
+      <li><span class="key key-done"></span>built</li>
+      <li><span class="key key-next"></span>next</li>
+      <li><span class="key key-planned"></span>planned</li>
+      <li><span class="key key-linked"></span>connected</li>
+    </ul>
+  </div>
+
+  <div class="detail" aria-live="polite">
+    @let service = selected();
+    <div class="detail-head">
+      <h3>{{ service.id }}</h3>
+      <span class="status status-{{ service.status }}">{{ service.status === 'done' ? 'built' : service.status }}</span>
+    </div>
+    <p class="role">{{ service.role }}</p>
+    <h4>Why it’s designed this way</h4>
+    <p>{{ service.why }}</p>
+    <dl>
+      <dt>connects to</dt>
+      <dd>{{ service.connects.join(', ') }}</dd>
+      @if (service.publishes) {
+        <dt>publishes</dt>
+        <dd>{{ service.publishes.join(', ') }}</dd>
+      }
+      @if (service.consumes) {
+        <dt>consumes</dt>
+        <dd>{{ service.consumes.join(', ') }}</dd>
+      }
+    </dl>
+    <a [href]="repo + '/blob/main/' + service.source.path" target="_blank" rel="noopener noreferrer">Read {{ service.source.label }} <span aria-hidden="true">↗</span></a>
+  </div>
+</div>

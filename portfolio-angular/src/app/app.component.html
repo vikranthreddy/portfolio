@@ -16,26 +16,19 @@
 
 <main id="main" tabindex="-1">
   <section class="hero wrap" id="home">
-    <div>
+    <div class="hero-name">
       <p class="comment">// hi, I’m</p>
       <h1>Vikranth Kothakapu</h1>
       <p class="hero-role">Senior Java Full Stack Engineer</p>
+    </div>
+    <div>
       <p class="hero-lede">I build Java and Spring Boot services, and the Angular apps on top of them. Most recently, I led a team of three on commercial lending software at PNC.</p>
       <div class="actions">
         <a class="button button-primary" href="#projects">View projects</a>
         <a class="button" href="https://github.com/vikranthreddy" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="editor" aria-hidden="true">
-      <div class="editor-tab">Engineer.java</div>
-      <pre><span class="kw">var</span> vikranth = Engineer.builder()
-  .backend(<span class="str">"Java 21"</span>, <span class="str">"Spring Boot"</span>)
-  .frontend(<span class="str">"Angular"</span>, <span class="str">"TypeScript"</span>)
-  .data(<span class="str">"Oracle"</span>, <span class="str">"PostgreSQL"</span>)
-  .leads(<span class="str">"design"</span>, <span class="str">"code reviews"</span>)
-  .building(<span class="str">"TicketForge"</span>)
-  .build();</pre>
-    </div>
+    <app-system-map id="map" />
   </section>
 
   <section class="section wrap" id="experience">
@@ -76,26 +69,13 @@
         <a class="button" [href]="ticketforge.repo" target="_blank" rel="noopener noreferrer">View code <span aria-hidden="true">↗</span></a>
       </div>
       <div class="repo-body">
-        <div>
-          <h4>Build status</h4>
-          <ul class="services">
-            @for (service of ticketforge.services; track service.name) {
-              <li>
-                <span class="status status-{{ service.status }}">{{ service.status }}</span>
-                <span class="service-name">{{ service.name }}</span>
-                <span class="service-detail">{{ service.detail }}</span>
-              </li>
-            }
-          </ul>
-        </div>
-        <div>
-          <h4>Design decisions</h4>
-          <ul class="decisions">
-            @for (adr of ticketforge.decisions; track adr.id) {
-              <li><a [href]="ticketforge.repo + '/blob/main/docs/adr/' + adr.file" target="_blank" rel="noopener noreferrer"><span class="adr-id">ADR-{{ adr.id }}</span> {{ adr.title }}</a></li>
-            }
-          </ul>
-        </div>
+        <h4>Design decisions</h4>
+        <ul class="decisions">
+          @for (adr of ticketforge.decisions; track adr.id) {
+            <li><a [href]="ticketforge.repo + '/blob/main/docs/adr/' + adr.file" target="_blank" rel="noopener noreferrer"><span class="adr-id">ADR-{{ adr.id }}</span> {{ adr.title }}</a></li>
+          }
+        </ul>
+        <p class="repo-progress">Built so far: the auth server and API gateway. The event catalog is next. <a href="#map">See the system map</a></p>
       </div>
       <ul class="tags" aria-label="Technologies in use">
         @for (tag of ticketforge.tags; track tag) {
