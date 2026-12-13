@@ -1,116 +1,163 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
-  <a class="brand" href="#home" (click)="closeMenu()" aria-label="Go to home"><span class="brand-mark">VK</span><span>Vikranth<span class="brand-dot">.</span></span></a>
-  <button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-label="Toggle navigation"><span></span><span></span></button>
-  <nav [class.open]="menuOpen" aria-label="Main navigation">
-    <a href="#about" (click)="closeMenu()">About</a>
-    <a href="#experience" (click)="closeMenu()">Experience</a>
-    <a href="#projects" (click)="closeMenu()">Projects</a>
-    <a href="#toolkit" (click)="closeMenu()">Toolkit</a>
-    <a class="nav-contact" href="#contact" (click)="closeMenu()">Let’s connect <span>↗</span></a>
-  </nav>
+  <div class="wrap header-row">
+    <a class="brand" href="#home" (click)="closeMenu()" aria-label="Vikranth, back to top">~/vikranth</a>
+    <button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-controls="site-nav">{{ menuOpen ? 'close' : 'menu' }}</button>
+    <nav id="site-nav" [class.open]="menuOpen" aria-label="Main navigation">
+      <a href="#experience" (click)="closeMenu()">experience</a>
+      <a href="#projects" (click)="closeMenu()">projects</a>
+      <a href="#stack" (click)="closeMenu()">stack</a>
+      <a href="#about" (click)="closeMenu()">about</a>
+      <a href="#contact" (click)="closeMenu()">contact</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-  <section class="hero section-wrap" id="home">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="status-dot"></span> SENIOR JAVA FULL STACK ENGINEER</div>
-      <h1>Building software<br>that <span class="gradient-text">holds up</span><br>under pressure.</h1>
-      <p class="hero-lede">I design and build full-stack applications, resilient backend services and event-driven systems — turning complex business problems into dependable software.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#projects">Explore my work <span>↘</span></a>
-        <a class="button button-quiet" href="#experience">View experience <span>↗</span></a>
+<main id="main" tabindex="-1">
+  <section class="hero wrap" id="home">
+    <div>
+      <p class="comment">// hi, I’m</p>
+      <h1>Vikranth Kothakapu</h1>
+      <p class="hero-role">Senior Java Full Stack Engineer</p>
+      <p class="hero-lede">I build Java and Spring Boot services, and the Angular apps on top of them. Most recently, I led a team of three on commercial lending software at PNC.</p>
+      <div class="actions">
+        <a class="button button-primary" href="#projects">View projects</a>
+        <a class="button" href="https://github.com/vikranthreddy" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-meta"><span>JAVA · SPRING · ANGULAR</span><span class="meta-line"></span><span>UNITED STATES</span></div>
     </div>
-    <div class="hero-art" aria-label="Abstract illustration of connected software services">
-      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-      <div class="art-core"><span class="core-symbol">{{ '{ }' }}</span><small>ENGINEERING</small></div>
-      <div class="orbit-node node-api"><i>⌘</i><span>API</span></div>
-      <div class="orbit-node node-data"><i>◈</i><span>DATA</span></div>
-      <div class="orbit-node node-event"><i>↝</i><span>EVENTS</span></div>
-      <div class="orbit-node node-ui"><i>▦</i><span>UI</span></div>
-      <div class="art-caption">SYSTEMS THINKING / 01</div>
+    <div class="editor" aria-hidden="true">
+      <div class="editor-tab">Engineer.java</div>
+      <pre><span class="kw">var</span> vikranth = Engineer.builder()
+  .backend(<span class="str">"Java 21"</span>, <span class="str">"Spring Boot"</span>)
+  .frontend(<span class="str">"Angular"</span>, <span class="str">"TypeScript"</span>)
+  .data(<span class="str">"Oracle"</span>, <span class="str">"PostgreSQL"</span>)
+  .leads(<span class="str">"design"</span>, <span class="str">"code reviews"</span>)
+  .building(<span class="str">"TicketForge"</span>)
+  .build();</pre>
     </div>
-    <a class="scroll-cue" href="#about"><span class="scroll-line"></span> SCROLL TO EXPLORE</a>
   </section>
 
-  <section class="intro section-wrap" id="about">
-    <div class="section-kicker">01 / A LITTLE ABOUT ME</div>
-    <div class="intro-content">
-      <h2>Full-stack perspective.<br><span class="muted-heading">Backend-first thinking.</span></h2>
-      <div class="intro-text"><p>I’m a software engineer focused on building practical, maintainable systems across the stack. My work spans enterprise applications, microservices, secure APIs and data-heavy workflows.</p><p>I enjoy understanding the problem behind the requirement — then shaping the architecture, implementation and delivery around it. Recently, I’ve also been using AI-assisted development tools as part of everyday engineering: code generation, reviews and test creation.</p></div>
+  <section class="section wrap" id="experience">
+    <div class="section-head"><h2>experience</h2><span class="command" aria-hidden="true">$ git log --author=vikranth</span></div>
+    <div class="log">
+      @for (job of experience; track job.company; let first = $first) {
+        <details class="log-entry" [open]="first">
+          <summary>
+            <span class="log-period">{{ job.period }}</span>
+            <span>
+              <span class="log-title"><strong>{{ job.company }}</strong> <span class="log-role">{{ job.role }}</span></span>
+              <span class="log-highlight">{{ job.highlight }}</span>
+            </span>
+          </summary>
+          <div class="log-detail">
+            <p>{{ job.description }}</p>
+            <ul class="tags" aria-label="Technologies">
+              @for (tag of job.tags; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+          </div>
+        </details>
+      }
     </div>
-    <div class="principle-strip"><div><span>01</span><strong>Clarity over cleverness</strong></div><div><span>02</span><strong>Reliability by design</strong></div><div><span>03</span><strong>Ownership through delivery</strong></div></div>
+    <p class="note">Project details are generalized to respect employer and client confidentiality.</p>
   </section>
 
-  <section class="experience section-wrap" id="experience">
-    <div class="section-heading"><div><div class="section-kicker">02 / THE JOURNEY</div><h2>Experience that<br><span class="muted-heading">connects the dots.</span></h2></div><p>Enterprise delivery, full-stack product work and the lessons that come from supporting software in production.</p></div>
-    <div class="timeline">
-      @for (job of experience; track job) {
-        <article class="timeline-item">
-          <div class="timeline-period">{{ job.period }}</div>
-          <div class="timeline-main"><div class="timeline-title"><h3>{{ job.company }}</h3><span>{{ job.role }}</span></div><p>{{ job.description }}</p><div class="tag-list">@for (tag of job.tags; track tag) {
-          <span>{{ tag }}</span>
-        }</div></div>
-      </article>
-    }
-  </div>
-  <p class="fine-print">Professional experience is presented at a high level. Project details are generalized to respect employer and client confidentiality.</p>
-</section>
+  <section class="section wrap" id="projects">
+    <div class="section-head"><h2>projects</h2><span class="command" aria-hidden="true">$ ls ~/projects</span></div>
 
-<section class="projects section-wrap" id="projects">
-  <div class="section-kicker">03 / SELECTED WORK</div>
-  <div class="section-heading project-heading"><div><h2>Built at work.<br><span class="muted-heading">Built to learn.</span></h2></div><p>A mix of professional engineering experience and hands-on personal system design.</p></div>
-  <article class="feature-project">
-    <div class="project-visual">
-      <div class="visual-top"><span>ARCHITECTURE STUDY / 001</span><span class="live-label"><i></i> IN DEVELOPMENT</span></div>
-      <div class="ticket-flow">
-        <div class="flow-row"><div class="flow-box client-box">BUYERS <small>Angular apps</small></div><span class="flow-arrow">→</span><div class="flow-box gateway-box">API GATEWAY <small>Edge · JWT · Routing</small></div></div>
-        <div class="flow-branch"><span></span><span></span><span></span></div>
-        <div class="service-row"><div class="flow-box service-box">EVENT<br>CATALOG</div><div class="flow-box service-box highlighted">ORDER<br>SERVICE</div><div class="flow-box service-box">INVENTORY</div></div>
-        <div class="message-line"><span>KAFKA EVENT STREAM</span><i></i><i></i><i></i></div>
-        <div class="infra-row"><span>PAYMENT</span><span>TICKETING</span><span>NOTIFICATIONS</span></div>
+    <article class="repo">
+      <div class="repo-head">
+        <div>
+          <h3><a [href]="ticketforge.repo" target="_blank" rel="noopener noreferrer"><span class="owner">vikranthreddy / </span>ticketforge</a></h3>
+          <p>A flash-sale ticketing platform designed so that many buyers can arrive at once and the same seat never sells twice. It’s my hands-on system design project, and I’m still building it.</p>
+        </div>
+        <a class="button" [href]="ticketforge.repo" target="_blank" rel="noopener noreferrer">View code <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="visual-bottom"><span>ASYNC-FIRST MICROSERVICES</span><span>JAVA 21 / SPRING</span></div>
-    </div>
-    <div class="project-info">
-      <div class="project-type">PERSONAL PROJECT · SYSTEM DESIGN</div>
-      <h3>TicketForge</h3>
-      <p class="project-tagline">A flash-sale ticketing platform designed for high-concurrency demand.</p>
-      <p>Hundreds of thousands of buyers may arrive at once. TicketForge is my hands-on exploration of how to design an async-first ticketing system while protecting scarce inventory and avoiding double booking.</p>
-      <div class="project-points"><span>→</span> Event-driven service boundaries and messaging patterns</div>
-      <div class="project-points"><span>→</span> Concurrency, inventory correctness and purchase workflows</div>
-      <div class="project-points"><span>→</span> Sagas, outbox pattern and operational resilience</div>
-      <div class="project-tags"><span>Java 21</span><span>Spring Boot</span><span>Kafka</span><span>Angular</span><span>PostgreSQL</span></div>
-      <div class="project-links"><a href="https://github.com/vikranthreddy/ticketforge" target="_blank" rel="noopener noreferrer">Explore repository <span>↗</span></a><span class="project-status">Phase 1 · Foundation & security</span></div>
-    </div>
-  </article>
-  <div class="case-grid">
-    <article class="case-card"><div class="case-number">CASE STUDY / 02</div><div class="case-icon">⌘</div><h3>Data mapping to SQL generation</h3><p>A professional project involving an Angular and Django application that translated source-to-target mappings and transformation rules into Snowflake view SQL.</p><div class="case-footer"><span>PROFESSIONAL EXPERIENCE</span></div></article>
-  </div>
-  <p class="fine-print">TicketForge is actively being built. The architecture graphic represents the intended system direction; not every service or infrastructure component shown is implemented yet.</p>
-</section>
+      <div class="repo-body">
+        <div>
+          <h4>Build status</h4>
+          <ul class="services">
+            @for (service of ticketforge.services; track service.name) {
+              <li>
+                <span class="status status-{{ service.status }}">{{ service.status }}</span>
+                <span class="service-name">{{ service.name }}</span>
+                <span class="service-detail">{{ service.detail }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+        <div>
+          <h4>Design decisions</h4>
+          <ul class="decisions">
+            @for (adr of ticketforge.decisions; track adr.id) {
+              <li><a [href]="ticketforge.repo + '/blob/main/docs/adr/' + adr.file" target="_blank" rel="noopener noreferrer"><span class="adr-id">ADR-{{ adr.id }}</span> {{ adr.title }}</a></li>
+            }
+          </ul>
+        </div>
+      </div>
+      <ul class="tags" aria-label="Technologies in use">
+        @for (tag of ticketforge.tags; track tag) {
+          <li>{{ tag }}</li>
+        }
+      </ul>
+    </article>
 
-<section class="toolkit section-wrap" id="toolkit">
-  <div class="section-heading"><div><div class="section-kicker">04 / THE TOOLKIT</div><h2>Tools I use to<br><span class="muted-heading">get things done.</span></h2></div><p>A practical stack shaped by enterprise delivery and ongoing hands-on learning.</p></div>
-  <div class="skill-grid">@for (skill of skills; track skill) {
-    <article class="skill-card"><h3>{{ skill.group }}</h3><div class="skill-items">@for (item of skill.items; track item) {
-    <span>@if (icons[item]; as path) {<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="path" /></svg>}{{ item }}</span>
-  }</div></article>
-}</div>
-<div class="ai-note"><div class="ai-mark">✳</div><div><div class="section-kicker">ENGINEERING PRACTICE</div><h3>AI-assisted development, with engineering judgment.</h3><p>Using GitHub Copilot and agent-assisted workflows for implementation, code review and unit-test generation — while keeping design decisions, validation and code quality grounded in engineering fundamentals.</p></div></div>
-</section>
+    <article class="repo">
+      <div class="repo-head">
+        <div>
+          <h3><span class="owner">cisco / </span>data-mapping-to-sql</h3>
+          <p>An internal Angular and Django tool that turned source-to-target mappings and transformation rules into Snowflake view SQL. I built it at work, so the code isn’t public.</p>
+        </div>
+      </div>
+      <ul class="tags" aria-label="Technologies">
+        <li>Angular</li>
+        <li>Django REST</li>
+        <li>Python</li>
+        <li>Snowflake</li>
+      </ul>
+    </article>
+  </section>
 
-<section class="contact section-wrap" id="contact">
-  <div class="section-kicker">05 / NEXT STEP</div>
-  <h2>Have a good problem<br>to <span class="gradient-text">solve?</span></h2>
-  <p>I’m always interested in discussing thoughtful engineering, challenging full-stack problems and opportunities to build useful software.</p>
-  <div class="contact-links">
-    <a class="button button-primary" href="mailto:vikranthreddyk@gmail.com">vikranthreddyk@gmail.com <span>↗</span></a>
-    <a class="button button-quiet" href="https://www.linkedin.com/in/vikranth-kothakapu" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
-    <a class="button button-quiet" href="https://github.com/vikranthreddy" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
-  </div>
-  <div class="contact-bottom"><span>JAVA · FULL STACK · DISTRIBUTED SYSTEMS</span><span>BUILT WITH ANGULAR</span></div>
-</section>
+  <section class="section wrap" id="stack">
+    <div class="section-head"><h2>stack</h2><span class="command" aria-hidden="true">$ cat stack.json</span></div>
+    <div>
+      @for (skill of skills; track skill.group) {
+        <div class="stack-row">
+          <h3>{{ skill.group }}</h3>
+          <ul class="stack-items">
+            @for (item of skill.items; track item) {
+              <li>@if (icons[item]; as path) {<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="path" /></svg>}{{ item }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section wrap" id="about">
+    <div class="section-head"><h2>about</h2><span class="command" aria-hidden="true">$ cat README.md</span></div>
+    <div class="prose">
+      <p>I work across the stack, but I think backend first. My work covers enterprise applications, microservices, secure APIs and data-heavy workflows.</p>
+      <p>I like to understand the problem behind a requirement before I shape the design, then see it through to production and support it there.</p>
+      <p>I use GitHub Copilot and agent-assisted workflows for implementation, reviews and unit tests. The design decisions and final checks stay with me.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="contact">
+    <div class="section-head"><h2>contact</h2><span class="command" aria-hidden="true">$ ping vikranth</span></div>
+    <ul class="contact-list">
+      <li><a href="mailto:vikranthreddyk@gmail.com"><span class="contact-label">email</span><span class="contact-value">vikranthreddyk&#64;gmail.com</span></a></li>
+      <li><a href="https://www.linkedin.com/in/vikranth-kothakapu" target="_blank" rel="noopener noreferrer"><span class="contact-label">linkedin</span><span class="contact-value">in/vikranth-kothakapu</span></a></li>
+      <li><a href="https://github.com/vikranthreddy" target="_blank" rel="noopener noreferrer"><span class="contact-label">github</span><span class="contact-value">vikranthreddy</span></a></li>
+    </ul>
+  </section>
 </main>
-<footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">VK</span><span>Vikranth<span class="brand-dot">.</span></span></a><span>© 2026 · Designed & built with intention.</span><a href="#home">BACK TO TOP ↑</a></footer>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Vikranth Kothakapu</span>
+    <a href="https://github.com/vikranthreddy/portfolio" target="_blank" rel="noopener noreferrer">Source for this site <span aria-hidden="true">↗</span></a>
+  </div>
+</footer>
