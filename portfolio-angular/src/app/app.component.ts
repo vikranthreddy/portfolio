@@ -22,9 +22,9 @@ export class AppComponent {
   readonly experience = [
     {
       period: 'Dec 2023 – Nov 2026', company: 'PNC', role: 'Senior Java Full Stack Developer · Contractor',
-      highlight: 'Led an Angular 8 → 21 migration that improved application performance by 30%',
-      description: 'Commercial lending platforms built with Java, Spring Boot and Angular. Technical lead for a team of three developers, contributing across service design, production support and root-cause analysis. The migration covered two applications and a shared library.',
-      tags: ['Java 17 / 21', 'Spring Boot', 'Angular 8 → 21', 'Oracle', 'MongoDB']
+      highlight: 'Designed and built 4 commercial lending microservices with Java 17/21 and Spring Boot',
+      description: 'Built their REST APIs from the ground up, designed the Oracle and PostgreSQL schemas, and tuned SQL behind Spring Data JPA and Hibernate. Secured the services with Spring Security, OAuth2 and JWT, and shipped them on Docker, Kubernetes and OpenShift through Jenkins pipelines. Primary technical contact for production issues, tracing root causes with support and infrastructure teams. Technical lead for three developers, guiding design and reviewing code. Also led the Angular 8 → 21 migration of two applications and a shared library.',
+      tags: ['Java 17 / 21', 'Spring Boot', 'Spring Security', 'Microservices', 'Oracle', 'PostgreSQL', 'Kubernetes']
     },
     {
       period: 'Mar 2023 – Oct 2023', company: 'Ecera Systems LLC', role: 'Senior Software Engineer',
@@ -34,9 +34,9 @@ export class AppComponent {
     },
     {
       period: 'Oct 2019 – Feb 2023', company: 'Cisco', role: 'Senior Software Engineer · Consultant',
-      highlight: 'Built a tool that generates Snowflake SQL from data mappings',
-      description: 'Developed Java and Spring Boot microservices and Angular applications for internal enterprise use, and helped move legacy applications to microservices. The Angular and Django data-mapping tool turned source-to-target mappings and transformation rules into Snowflake view SQL.',
-      tags: ['Java', 'Spring Boot', 'Angular', 'Django REST', 'Python', 'Snowflake', 'Jenkins']
+      highlight: 'Automated Snowflake view SQL generation, cutting manual effort by about 95%',
+      description: 'Worked across two enterprise projects. On the first, designed REST APIs and services with Java, Spring Boot, Spring Data JPA and Hibernate, added REST and SOAP integrations with other enterprise systems, and migrated legacy AngularJS applications to Angular. On the second, built a Django REST backend that generates Snowflake view SQL from user-defined mappings, reading source tables live from Oracle, PostgreSQL and MySQL, plus Angular screens for the mappings and a dashboard for monitoring Apache Airflow jobs.',
+      tags: ['Java', 'Spring Boot', 'Python', 'Django REST', 'Angular', 'Snowflake', 'Oracle', 'PostgreSQL']
     },
     {
       period: 'Jan 2017 – Sep 2019', company: 'CodeFelix', role: 'Software Developer',
