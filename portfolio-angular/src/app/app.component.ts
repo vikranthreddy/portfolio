@@ -23,7 +23,7 @@ export class AppComponent {
     {
       period: 'Dec 2023 – Nov 2026', company: 'PNC', role: 'Senior Java Full Stack Developer · Contractor',
       highlight: 'Designed and built 4 commercial lending microservices with Java 17/21 and Spring Boot',
-      description: 'Built their REST APIs from the ground up, designed the Oracle and PostgreSQL schemas, and tuned SQL behind Spring Data JPA and Hibernate. Secured the services with Spring Security, OAuth2 and JWT, and shipped them on Docker, Kubernetes and OpenShift through Jenkins pipelines. Primary technical contact for production issues, tracing root causes with support and infrastructure teams. Technical lead for three developers, guiding design and reviewing code. Also led the Angular 8 → 21 migration of two applications and a shared library.',
+      description: 'Technical lead for three developers: guided design decisions, mentored the team and reviewed code from onshore and offshore developers. Took part in design and release reviews with QA, Security, Architecture and Operations, and documented system architecture and dependencies. Built the services’ REST APIs from the ground up, designed the Oracle and PostgreSQL schemas, and secured them with Spring Security, OAuth2 and JWT, shipped on Docker, Kubernetes and OpenShift through Jenkins. Primary technical contact for production issues, tracing root causes with support and infrastructure teams. Also led the Angular 8 → 21 migration of two applications and a shared library.',
       tags: ['Java 17 / 21', 'Spring Boot', 'Spring Security', 'Microservices', 'Oracle', 'PostgreSQL', 'Kubernetes']
     },
     {
